@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Multi-Document Chatbot</title>
+
+<style>
+body {
+  background: #0f172a;
+  color: #e5e7eb;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 600px;
+  margin-top: 30px;
+}
+
+h2 {
+  text-align: center;
+}
+
+select, input, button {
+  background: #1e293b;
+  color: white;
+  border: 1px solid #334155;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2563eb;
+}
+
+#chat {
+  margin-top: 15px;
+  background: #020617;
+  height: 350px;
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.user {
+  color: #93c5fd;
+}
+
+.bot {
+  color: #a7f3d0;
+}
+
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>Multi-Document Chatbot</h2>
+
+<select id="model">
+  <option value="llama3">LLaMA 3</option>
+  <option value="gemma:2b">Gemma 2B</option>
+</select>
+
+<br><br>
+
+<input type="file" id="files" multiple>
+<button type="button" onclick="upload()">Upload Documents</button>
+
+<div id="chat"></div>
+
+<div class="input-row">
+  <input id="msg" placeholder="Ask something..." style="flex:1;">
+  <button onclick="send()">Send</button>
+</div>
+
+<script src="/static/script.js"></script>
+</div>
+</body>
+</html>
